@@ -1,0 +1,263 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --select-border: #777;
+  --select-focus: blue;
+  --select-arrow: var(--select-border);
+}
+
+select {
+  // A reset of styles, including removing the default dropdown arrow
+  appearance: none;
+  background-color: #fff;
+  border: none;
+  padding: 0 1em 0 0;
+  margin: 0;
+  width: 60%;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: inherit;
+  line-height: inherit;
+
+  // Stack above custom arrow
+  z-index: 1;
+
+  // Remove dropdown arrow in IE10 & IE11
+  // @link https://www.filamentgroup.com/lab/select-css.html
+  &::-ms-expand {
+    display: none;
+  }
+
+  // Remove focus outline, will add on alternate element
+  outline: none;
+}
+
+.select {
+  grid-template-areas: "select";
+  align-items: center;
+  position: relative;
+
+  select,
+  &::after {
+    grid-area: select;
+  }
+
+  min-width: 15ch;
+  max-width: 30ch;
+
+  border: 1px solid var(--select-border);
+  border-radius: 0.25em;
+  padding: 0.25em 0.5em;
+
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1.1;
+
+  // Optional styles
+  // remove for transparency
+  background-color: #fff;
+  background-image: linear-gradient(to top, #f9f9f9, #fff 33%);
+
+  // Custom arrow
+  &:not(.select--multiple)::after {
+    content: "";
+    justify-self: end;
+    width: 0.8em;
+    height: 0.5em;
+    background-color: var(--select-arrow);
+    clip-path: polygon(100% 0%, 0 0%, 50% 100%);
+  }
+}
+
+// Interim solution until :focus-within has better support
+select:focus + .focus {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border: 2px solid var(--select-focus);
+  border-radius: inherit;
+}
+
+select[multiple] {
+  padding-right: 0;
+
+  /*
+   * Safari will not reveal an option
+   * unless the select height has room to 
+   * show all of it
+   * Firefox and Chrome allow showing 
+   * a partial option
+   */
+  height: 6rem;
+
+  option {
+    white-space: normal;
+
+    // Only affects Chrome
+    outline-color: var(--select-focus);
+  }
+
+  /* 
+   * Experimental - styling of selected options
+   * in the multiselect
+   * Not supported crossbrowser
+   */
+  //   &:not(:disabled) option {
+  //     border-radius: 12px;
+  //     transition: 120ms all ease-in;
+
+  //     &:checked {
+  //       background: linear-gradient(hsl(242, 61%, 76%), hsl(242, 61%, 71%));
+  //       padding-left: 0.5em;
+  //       color: black !important;
+  //     }
+  //   }
+}
+
+.select--disabled {
+  cursor: not-allowed;
+  background-color: #eee;
+  background-image: linear-gradient(to top, #ddd, #eee 33%);
+}
+
+label {
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.select + label {
+  margin-top: 2rem;
+}
+
+html {
+	font-family: LivesportFinderLatin,Arial,sans-serif;
+	background-color: #031018;
+	background-repeat: no-repeat;
+	height:100%; 
+    width:100%;
+}
+
+table {
+    border-collapse: collapse;
+    background: #b5c0c5;
+    position: relative;
+}
+
+thead {
+    display: table-header-group;
+    vertical-align: middle;
+    border-color: inherit;
+}
+
+table thead tr {
+    height: 60px;
+    background: #112f38;
+}
+
+.table100-head th {
+    font-family: LivesportFinderLatin,Arial,sans-serif;
+    font-size: 18px;
+    color: #fff;
+    line-height: 1.2;
+    font-weight: unset;
+}
+
+tbody {
+    display: table-row-group;
+    vertical-align: middle;
+    border-color: inherit;
+}
+
+table tbody tr {
+    height: 50px;
+}
+
+tbody tr:hover {
+    color: #222;
+    background-color: #96a7ad;
+    cursor: pointer;
+}
+
+
+.header {
+	background:  #041f28;
+	margin-bottom: 10px;
+}
+
+body {
+    margin: 0px;
+    font-family: LivesportFinderLatin,Arial,sans-serif;
+}
+
+.css-input { --darkreader-inline-border-top:#3e4446; --darkreader-inline-border-right:#3e4446; --darkreader-inline-border-bottom:#3e4446; --darkreader-inline-border-left:#3e4446; width:130px; padding:5px; font-size:15px; text-align:left; border-width:2px; border-radius:6px; border-style:solid; background-color:#ffffff; border-color:#b0b1bd; box-shadow: 3px 2px 7px 0px rgba(42,42,42,.30); font-weight:bold; font-style:none; font-family:sans-serif;  }
+.css-input:focus { outline:none; } 
+
+@font-face{font-display:fallback;font-family:LivesportFinderLatin;font-style:normal;font-weight:400;src:url(https://www.flashscore.com.br/res/font/LivesportFinderLatin-Regular_Static.woff2) format("woff2")}@font-face{font-display:fallback;font-family:LivesportFinderLatin;font-style:normal;font-weight:700;src:url(https://www.flashscore.com.br/res/font/LivesportFinderLatin-Bold_Static.woff2) format("woff2")}@font-face{font-display:fallback;font-family:LivesportFinderLatin;font-style:normal;font-weight:800;src:url(https://www.flashscore.com.br/res/font/LivesportFinderLatin-Extrabold.woff2) format("woff2")}
+
+.leftMenu {
+    display: flex;
+    flex-direction: column;
+    background: #041f28;
+    margin-left:15px;
+    border-radius:8px;
+    float:left;
+}
+
+.leftMenuItem:hover {
+	color: #fff;
+	background: #223f48;
+	border-radius:8px;
+}
+
+.leftMenuItem{
+   padding: 1px;
+}
+
+form {
+   margin-top: 10px;
+}
+
+.table-left {
+   margin-left: 60px;
+   width: 90%;
+}
+
+.table-right {
+   margin-right: 60px;
+   width: 70%;
+}
+
+.tela {
+  float:left;
+}
+
+@media (max-width: 768px) {
+  
+}
+
+@media (max-width: 600px) {
+  .table-left {
+     margin-left: 0px;
+     width: 30%;
+  }
+  .table-right {
+     margin-right: 0px;
+  }
+  .tela {
+    float: none;
+  }
+  .css-input {
+    width: 66px;  
+  }
+  .select {
+    width: 64px;
+    padding: 0;
+  }
+}

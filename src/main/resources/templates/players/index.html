@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaskaBet</title>
+<link rel="icon" type="image/x-icon" href="/img/icon.ico">
+<link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+   <header class="header">
+     <a href="/"><img style="width: 200px; margin-left:15px; margin-top:10px" src="/img/baskabet.png"></a>
+   </header>
+   
+   
+   <div class="leftMenu">
+   <input style="display:none;" id="find" type="text" name="team">
+   <input style="display:none;" id="find_button" type="submit" name="find_button">
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center;"  th:href="@{/hawks}" onclick="clickTeam('hawks');" >		
+					<img title="Atlanta Hawks" src="https://loodibee.com/wp-content/uploads/nba-atlanta-hawks-logo.png" height="28" alt="Atlanta Hawks">
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Atlanta Hawks</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/celtics}" onclick="clickTeam('celtics');">		
+					<img title="Boston Celtics" src="https://loodibee.com/wp-content/uploads/nba-boston-celtics-logo.png" height="28" alt="Boston Celtics" >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Boston Celtics</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/nets}" onclick="clickTeam('nets');">		
+					<img title="Brooklyn Nets" src="https://loodibee.com/wp-content/uploads/nba-brooklyn-nets-logo.png" height="28" alt="Brooklyn Nets"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Brooklyn Nets</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/hornets}" onclick="clickTeam('hornets');">		
+					<img title="Charlotte Hornets" src="https://loodibee.com/wp-content/uploads/nba-charlotte-hornets-logo.png" height="28" alt="Charlotte Hornets"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Charlotte Hornets</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/bulls}" onclick="clickTeam('bulls');">		
+					<img title="Chicago Bulls" src="https://loodibee.com/wp-content/uploads/nba-chicago-bulls-logo.png" height="28" alt="Chicago Bulls"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Chicago Bulls</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/cavaliers}" onclick="clickTeam('cavaliers');">		
+					<img title="Cleveland Cavaliers" src="https://loodibee.com/wp-content/uploads/cleveland-cavaliers-logo-symbol.png" height="28" alt="Cleveland Cavaliers"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Cleveland Cavaliers</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/mavericks}" onclick="clickTeam('mavericks');">		
+					<img title="Dallas Mavericks" src="https://loodibee.com/wp-content/uploads/dallas-mavericks-logo-symbol.png" height="28" alt="Dallas Mavericks"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Dallas Mavericks</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/nuggets}" onclick="clickTeam('nuggets');">		
+					<img title="Denver Nuggets" src="https://loodibee.com/wp-content/uploads/nba-denver-nuggets-logo-2018.png" height="28" alt="Denver Nuggets"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Denver Nuggets</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/pistons}" onclick="clickTeam('pistons');">		
+					<img title="Detroit Pistons" src="https://loodibee.com/wp-content/uploads/nba-detroit-pistons-logo.png" height="28" alt="Detroit Pistons"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Detroit Pistons</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/warriors}" onclick="clickTeam('warriors');">		
+					<img title="Golden State Warriors" src="https://loodibee.com/wp-content/uploads/nba-golden-state-warriors-logo.png" height="28" alt="Golden State Warriors"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Golden State Warriors</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/rockets}" onclick="clickTeam('rockets');">		
+					<img title="Houston Rockets" src="https://loodibee.com/wp-content/uploads/nba-houston-rockets-logo-2020.png" height="28" alt="Houston Rockets"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Houston Rockets</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/pacers}" onclick="clickTeam('pacers');">		
+					<img title="Indiana Pacers" src="https://loodibee.com/wp-content/uploads/nba-indiana-pacers-logo.png" height="28" alt="Indiana Pacers"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Indiana Pacers</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/clippers}" onclick="clickTeam('clippers');">		
+					<img title="Los Angeles Clippers" src="https://loodibee.com/wp-content/uploads/nba-la-clippers-logo.png" height="28" alt="Los Angeles Clippers"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Los Angeles Clippers</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/lakers}" onclick="clickTeam('lakers');">		
+					<img title="Los Angeles Lakers" src="https://loodibee.com/wp-content/uploads/nba-los-angeles-lakers-logo.png" height="28" alt="Los Angeles Lakers"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Los Angeles Lakers</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/grizzlies}" onclick="clickTeam('grizzlies');">		
+					<img title="Memphis Grizzlies" src="https://loodibee.com/wp-content/uploads/nba-memphis-grizzlies-logo.png" height="28" alt="Memphis Grizzlies"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Memphis Grizzlies</span>
+			</a>	
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/heat}" onclick="clickTeam('heat');">		
+					<img title="Miami Heat" src="https://loodibee.com/wp-content/uploads/miami-heat-logo-symbol.png" height="28" alt="Miami Heat"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Miami Heat</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/bucks}" onclick="clickTeam('bucks');">		
+					<img title="Milwaukee Bucks" src="https://loodibee.com/wp-content/uploads/nba-milwaukee-bucks-logo.png" height="28" alt="Milwaukee Bucks"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Milwaukee Bucks</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/timberwolves}" onclick="clickTeam('timberwolves');">		
+					<img title="Minnesota Timberwolves" src="https://loodibee.com/wp-content/uploads/nba-minnesota-timberwolves-logo.png" height="28" alt="Minnesota Timberwolves"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Minnesota Timberwolves</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/pelicans}" onclick="clickTeam('pelicans');">		
+					<img title="New Orleans Pelicans" src="https://loodibee.com/wp-content/uploads/nba-new-orleans-pelicans-logo.png" height="28" alt="New Orleans Pelicans" >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">New Orleans Pelicans</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/knicks}" onclick="clickTeam('knicks');">		
+					<img title="New York Knicks" src="https://loodibee.com/wp-content/uploads/nba-new-york-knicks-logo.png" height="28" alt="New York Knicks"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">New York Knicks</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/thunder}" onclick="clickTeam('thunder');">		
+					<img title="Oklahoma City Thunder" src="https://loodibee.com/wp-content/uploads/nba-oklahoma-city-thunder-logo.png" height="28" alt="Oklahoma City Thunder"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Oklahoma City Thunder</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/magic}" onclick="clickTeam('magic');">		
+					<img title="Orlando Magic" src="https://loodibee.com/wp-content/uploads/nba-orlando-magic-logo.png" height="28" alt="Orlando Magic"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Orlando Magic</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/76ers}" onclick="clickTeam('76ers');">		
+					<img title="Philadelphia 76ers" src="https://loodibee.com/wp-content/uploads/nba-philadelphia-76ers-logo.png" height="28" alt="Philadelphia 76ers"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Philadelphia 76ers</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/suns}" onclick="clickTeam('suns');">		
+					<img title="Phoenix Suns" src="https://loodibee.com/wp-content/uploads/nba-phoenix-suns-logo.png" height="28" alt="Phoenix Suns"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Phoenix Suns</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/trailblazers}" onclick="clickTeam('trailblazers');">		
+					<img title="Portland Trailblazers" src="https://loodibee.com/wp-content/uploads/nba-portland-trail-blazers-logo.png" height="28" alt="Portland Trailblazers"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Portland Trailblazers</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/kings}" onclick="clickTeam('kings');">		
+					<img title="Sacramento Kings" src="https://loodibee.com/wp-content/uploads/nba-sacramento-kings-logo.png" height="28" alt="Sacramento Kings"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Sacramento Kings</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; "th:href="@{/spurs}" onclick="clickTeam('spurs');">		
+					<img title="San Antonio Spurs" src="https://loodibee.com/wp-content/uploads/san-antonio-spurs-2002-2017.png" height="28" alt="San Antonio Spurs"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">San Antonio Spurs</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/raptors}" onclick="clickTeam('raptors');">		
+					<img title="Toronto Raptors" src="https://loodibee.com/wp-content/uploads/nba-toronto-raptors-logo.png" height="28" alt="Toronto Raptors"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Toronto Raptors</span>
+			</a>
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/jazz}" onclick="clickTeam('jazz');">		
+					<img title="Utah Jazz" src="https://loodibee.com/wp-content/uploads/nba-utah-jazz-logo.png" height="28" alt="Utah Jazz"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Utah Jazz</span>
+			</a>																																																																												
+			<a class="leftMenuItem" style="text-decoration:none; display: flex; align-items: center; " th:href="@{/wizards}" onclick="clickTeam('wizards');">		
+					<img title="Washington Wizards" src="https://loodibee.com/wp-content/uploads/nba-washington-wizards-logo.png" height="28" alt="Washington Wizards"  >
+					<span style="margin-left: 8px; color: rgba(255, 255, 255, 0.8);" class="">Washington Wizards</span>
+			</a>
+			<input style="display:none;" id="find" type="text" name="team">
+		    	
+												
+			</div>
+			<form th:action="@{/}" method="post">
+							<div style="display: flex; margin-bottom:10px">
+			
+					<table class="table-left" style="border-top-left-radius: 12px; border-bottom-left-radius: 12px; border-top-right-radius: 12px; border-bottom-right-radius: 12px;margin-bottom: 10px;">
+					
+					<thead>
+						<tr class="table100-head">
+							<th style="border-top-left-radius: 10px;"><select class="select" name="period" id="period">
+									<option value="all">All Games</option>
+									<option value="ten">Last 10</option>
+									<option value="five">Last 5</option>
+							</select></th>
+							<th><select class="select" name="select" id="select">
+									<option value="points">Points</option>
+									<option value="assists">Assists</option>
+									<option value="rebounds">Rebounds</option>
+									<option value="threes">Threes</option>
+									<option value="steals">Steals</option>
+									<option value="blocks">Blocks</option>
+									<option value="turnovers">Turnovers</option>
+							</select></th>
+							<th><span>Count</span></th>
+						    <th><span>Line</span></th>
+							<th><span>Over %</span></th>
+							<th><span>Over Odds</span></th>
+							<th><span>Under %</span></th>
+							<th style="border-top-right-radius: 10px;"><span>Under Odds</span></th>
+							
+						</tr>
+					</thead>
+					<tbody>
+					<tr th:each="st : ${stats}">
+							<th><span th:text="${st.name}"> </span></th>
+							<th><input oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" onkeypress="clickAmount(event);" value="0" class="css-input" id="amount" type=text name="amount"></input></th>
+ 							<th><span th:text="${st.count}"> </span></th>
+							<th><span th:text="${st.line}"> </span></th>
+							<th><span th:text="${st.over}"></span></th>
+							<th><span th:text="${st.odds_over}"> </span></th>
+							<th><span th:text="${st.under}"></span></th>
+							<th><span th:text="${st.odds_under}"> </span></th> 
+					   </tr>
+					    				 
+
+					</tbody>
+				</table>
+				<input style="display:none;" id="team_form" type="text" name="team_form">				
+				<input style="display:none;" id="label_amount" type="text" name="label_amount">
+	            <input style="display:none;" id="points" type="submit" name="points">
+			</div>	
+			</form>
+			
+	<script type="text/javascript">
+		function clickTeam(team) {
+			try {
+				var teste = document.getElementById("find");
+				localStorage.setItem('valueText', teste);
+				teste.value = team;
+				var text = document.querySelector("#find").value;
+				localStorage.setItem('valueText', text);
+				
+			} catch (e) {
+			}
+		}
+		function clickAmount(e) {
+			
+			try {
+				  if(e.which){
+					    keyCode = e.which;
+				 }
+				  if (keyCode == 13) {
+					  //
+					  var inputs = document.getElementsByTagName('input'); 
+					  var message = "";
+					  var amount = "";
+					  for (var i = 0; i < inputs.length; i++) {
+						   if (inputs[i].getAttribute('type') == 'text') {
+						      message += inputs[i].value + ";";
+
+						   }
+						}		 
+					  var teste = document.getElementById("label_amount");
+					  teste.value = message;				  
+					  
+					  //
+					  var paragrafo = document.querySelector("#team_form");
+					  paragrafo.textContent =  localStorage.getItem('valueText');
+					  
+					  //
+					  var teste = document.getElementById("team_form");
+					  teste.value = paragrafo.textContent;
+					  
+					  //
+					  document.getElementById("points").click(); 
+				}
+			} catch (e) {
+			}
+		}
+	</script>
+
+</body>
+</html>
